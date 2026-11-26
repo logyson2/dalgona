@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동 1 · 작도 조건과 합동 조건</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 한글 폰트 CSS(≈53KB)가 첫 화면을 막지 않게 비동기로 받는다. 글자는 기본 글꼴로 먼저 그리고 폰트가 오면 바꾼다 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=STIX+Two+Text:ital,wght@1,500;1,700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=STIX+Two+Text:ital,wght@1,500;1,700&display=swap"></noscript>
+<style>
+/* Layout: 제도판 — 위쪽 화면 전환(학생 작도 / 모둠 비교판), 왼쪽 패널, 오른쪽 작도 종이 */
+:root {
+  --bg: #e9edf4; --panel: #ffffff; --paper: #fbfcfe; --soft: #f1f4f9; --ink: #1a2033; --muted: #5f6883; --line: #d9dfea;
+  --graphite: #8a90a3; --accent: #3644c9; --accent-ink: #ffffff; --ray: #4655d6; --tri: #3644c9;
+  --g1: #d13f3f; --g2: #d07a0a; --g3: #2f8a2f; --g4: #0b8a7f; --g5: #2f62c9; --g6: #7a45c2; --g7: #c2368a; --g8: #6b5a3a;
+  --grid: rgba(26, 32, 51, .14); --tool: #687089; --ruler: rgba(110, 140, 200, .16);
+  --det: #c2561a; --bad: #cf3434; --ok: #16753a; --ok-bg: #e7f5ec; --redo-bg: #fff6d1; --redo-line: #d9a400;
+  --display: "Gowun Batang", "Nanum Myeongjo", "Noto Serif KR", serif;
+  --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --math: "STIX Two Text", "Times New Roman", Cambria, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d111c; --panel: #151a29; --paper: #121726; --soft: #1b2133; --ink: #e8ecf7; --muted: #9aa3c0; --line: #2a3149;
+    --graphite: #8b92ad; --accent: #8e99ff; --accent-ink: #0d111c; --ray: #8e99ff; --tri: #8e99ff;
+    --g1: #ff7a7a; --g2: #f5b53b; --g3: #74d374; --g4: #2fd0bd; --g5: #7aa5ff; --g6: #b88cff; --g7: #f173b6; --g8: #d2b98a;
+    --grid: rgba(232, 236, 247, .12); --tool: #aab1c8; --ruler: rgba(142, 170, 255, .14);
+    --det: #ff9a5c; --bad: #ff7070; --ok: #5fd68e; --ok-bg: rgba(95, 214, 142, .1); --redo-bg: rgba(245, 197, 66, .12); --redo-line: #f5c542; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d111c; --panel: #151a29; --paper: #121726; --soft: #1b2133; --ink: #e8ecf7; --muted: #9aa3c0; --line: #2a3149;
+  --graphite: #8b92ad; --accent: #8e99ff; --accent-ink: #0d111c; --ray: #8e99ff; --tri: #8e99ff;
+  --g1: #ff7a7a; --g2: #f5b53b; --g3: #74d374; --g4: #2fd0bd; --g5: #7aa5ff; --g6: #b88cff; --g7: #f173b6; --g8: #d2b98a;
+  --grid: rgba(232, 236, 247, .12); --tool: #aab1c8; --ruler: rgba(142, 170, 255, .14);
+  --det: #ff9a5c; --bad: #ff7070; --ok: #5fd68e; --ok-bg: rgba(95, 214, 142, .1); --redo-bg: rgba(245, 197, 66, .12); --redo-line: #f5c542; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--body); padding-inline: 16px; padding-block: 22px 40px; }
+.app { max-width: 1260px; margin: 0 auto; display: grid; gap: 18px; }
+h1, h2 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+header { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+header h1 { font-family: var(--display); font-size: clamp(24px, 3.6vw, 32px); letter-spacing: -.5px; }
+.views { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+.views button { border: 0; background: transparent; color: var(--muted); font: 700 15px var(--body); padding: 10px 18px; cursor: pointer; }
+.views button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.task { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.task .tag { font: 700 12px var(--body); letter-spacing: 1px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; }
+.task .q { font-family: var(--display); font-size: clamp(18px, 2.6vw, 22px); flex: 1 1 320px; }
+.task .edit { font: 500 13px var(--body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+.task .edit:hover { border-color: var(--accent); color: var(--ink); }
+
+.main { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 940px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+label.f { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+input[type=text], input[type=number], input[type=password], select { width: 100%; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font: 500 15px var(--body); padding: 0 10px; }
+input[type=number] { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font: 500 14px var(--body); cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.btn.primary:disabled { background: var(--soft); border-color: var(--line); color: var(--muted); opacity: 1; }
+.btn.go { width: 100%; height: 48px; font-size: 16px; }
+.btn.danger { color: var(--bad); }
+.btn:focus-visible, .views button:focus-visible, .seg button:focus-visible, input:focus-visible, select:focus-visible, .entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { font-size: 13px; color: var(--muted); margin-top: -6px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: var(--soft); color: var(--muted); font: 700 13px var(--body); padding: 0 12px; height: 36px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.warn { font-size: 13px; color: var(--bad); }
+
+.stage { padding: 0; overflow: hidden; gap: 0; }
+.stage-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.stage-head h2 { font-size: 17px; }
+.cv-wrap { position: relative; aspect-ratio: 16 / 10; max-width: 100%; background: var(--paper); }
+@media (max-width: 640px) { .cv-wrap { aspect-ratio: 1 / 1.05; } }
+.cv-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); min-height: 58px; }
+.ctrl .status { font-size: 14px; color: var(--ink); font-weight: 500; }
+
+.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .lower { grid-template-columns: minmax(0, 1fr); } }
+.narr-text { font-size: 17px; line-height: 1.7; }
+table.meas { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.meas td { padding: 7px 4px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+table.meas td:last-child { text-align: right; font-weight: 700; }
+table.meas tr:last-child td { border-bottom: 0; }
+
+.entries { display: grid; gap: 6px; max-height: 360px; overflow: auto; }
+.entry { display: grid; grid-template-columns: 14px 1fr auto auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; background: transparent; color: var(--ink); text-align: left; font: inherit; font-size: 14px; }
+.entry[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.entry .sw { width: 14px; height: 14px; border-radius: 4px; }
+.entry .v { color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry .x { border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 4px; }
+.entry .x:hover { color: var(--bad); }
+.entry .sel { font: 700 12px var(--body); color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sync { font-size: 12px; color: var(--muted); }
+.btn.redo { background: var(--redo-bg); border: 2px dashed var(--redo-line); color: var(--ink); font-weight: 700; }
+.btn.redo:hover:not(:disabled) { border-color: var(--redo-line); filter: brightness(.97); }
+.btn.reset { height: 34px; font-size: 13px; width: 100%; color: var(--muted); }
+.targets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tcard { border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; display: grid; gap: 4px; background: var(--soft); }
+.tcard .nm { font-size: 14px; font-weight: 700; color: var(--muted); }
+.tcard .big { font: 700 34px/1.1 var(--body); color: var(--ink); font-variant-numeric: tabular-nums; }
+.tcard .now { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tcard .adj { display: flex; gap: 6px; }
+.tcard .adj .btn { flex: 1; height: 34px; padding: 0; font-size: 18px; }
+.tcard.ok { border-color: var(--ok); background: var(--ok-bg); }
+.tcard.ok .big { color: var(--ok); }
+.resetbox { border: 1px dashed var(--bad); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+.addbox { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.addbox summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--ink); list-style-position: inside; }
+.addbox[open] summary { margin-bottom: 10px; }
+.addin { display: grid; gap: 12px; }
+.fbar { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.fbar:empty { display: none; }
+.fbar button { font: 700 14px var(--body); padding: 6px 12px; border-radius: 999px; border: 2px solid var(--fc, var(--line)); background: var(--panel); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+.fbar button[aria-pressed="true"] { background: var(--fc, var(--ink)); border-color: var(--fc, var(--ink)); color: var(--panel); }
+.fbar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 10; }
+.toast.show { opacity: 1; }
+.targets3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.targets3 .tcard { padding: 8px 8px; }
+.targets3 .tcard .big { font-size: 24px; }
+.targets3 .tcard .adj .btn { height: 30px; font-size: 16px; }
+.tcard.cur { border-color: var(--accent); }
+.tinfo { font-size: 13px; color: var(--muted); }
+.tinfo b { color: var(--ink); }
+.condseg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.condseg button { border: 2px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 12px; padding: 8px 4px; font: 700 18px var(--math); cursor: pointer; display: grid; gap: 0; line-height: 1.2; }
+.condseg button small { font: 500 11px var(--body); color: var(--muted); }
+.condseg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.condseg button[aria-pressed="true"] small { color: var(--accent-ink); opacity: .85; }
+.condseg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cdesc { font-size: 14px; }
+.cdesc b { font-family: var(--math); font-size: 16px; }
+table.meas td.tg { text-align: left; font-weight: 500; font-size: 12px; width: 92px; }
+.tag-given { color: var(--accent); }
+.tag-det { color: var(--det); }
+.ted { display: grid; gap: 10px; }
+.trow { display: grid; grid-template-columns: 52px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.trow b { font-family: var(--math); font-size: 18px; padding-bottom: 8px; }
+.tinfo span { display: block; }
+</style>
+<style>
+/* moonpage 달고나 수업 톤: 게임 화면과 같은 어두운 바탕과 꿀색 강조. 받은 파일의 색만 바꾼다. */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #191919; --panel: #222222; --paper: #1f1f1f; --soft: #2b2b2b; --ink: #e8e8e8; --muted: #9a9a9a; --line: #383838;
+  --graphite: #9a9a9a; --accent: #d9963a; --accent-ink: #241505; --ray: #efc06d; --tri: #efc06d;
+  --g1: #ff7a7a; --g2: #f5b53b; --g3: #74d374; --g4: #2fd0bd; --g5: #7aa5ff; --g6: #b88cff; --g7: #f173b6; --g8: #d2b98a;
+  --grid: rgba(232, 232, 232, .12); --tool: #aab1c8; --ruler: rgba(239, 192, 109, .14);
+  --bad: #ff6b6b; --ok: #5bc266; --ok-bg: rgba(91, 194, 102, .12); --redo-bg: rgba(239, 192, 109, .12); --redo-line: #efc06d;
+  color-scheme: dark;
+}
+body { padding-block: 14px 32px; }
+@media (max-width: 640px) {
+  body { padding-inline: 10px; padding-block: 10px 24px; font-size: 14px; }
+  header h1 { font-size: 20px; }
+  .task { padding: 12px 14px; }
+  .task .q { font-size: 17px; }
+  .views button { padding: 8px 12px; font-size: 14px; }
+}
+
+/* 활동에 집중: 설명 패널이 빠진 아래쪽은 한 칸, 버튼은 손가락 크기로 */
+.lower { grid-template-columns: minmax(0, 1fr) !important; }
+.btn { min-height: 44px; }
+.ctrl .status, .status { font-size: 15px; }
+.task .q { font-size: clamp(17px, 2.2vw, 21px); }
+header h1 { font-size: clamp(20px, 2.8vw, 26px); }
+.panel { border-radius: 14px; }
+@media (max-width: 940px) { .main { gap: 12px; } }
+
+/* 학생 단계식 화면 */
+.wiz-pre .stage, .wiz-pre .lower, .wiz-done .stage, .wiz-done .lower { display: none !important; }
+.wiz-pre .main, .wiz-done .main { grid-template-columns: minmax(0, 560px) !important; justify-content: center; }
+.wstep { display: grid; gap: 12px; }
+.wstep h2 { font-family: var(--body); font-weight: 700; font-size: clamp(20px, 3vw, 26px); }
+.choice { display: grid; gap: 8px; }
+.choice .btn { font-size: 17px; padding: 14px; text-align: left; }
+.choice.chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choice.chips .btn { font-size: 14px; padding: 10px 6px; text-align: center; }
+.choice.groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choice.groups .btn { text-align: center; }
+.btn.link { background: none; border: 0; color: var(--muted); padding: 6px 0; min-height: 0; text-align: left; }
+.btn.small { font-size: 13px; min-height: 36px; opacity: .7; }
+.btn.big { font-size: 18px; min-height: 52px; width: 100%; }
+.done { text-align: center; padding: 36px 12px; display: grid; gap: 10px; justify-items: center; }
+.done h2 { font-family: var(--body); font-weight: 800; font-size: clamp(24px, 4vw, 34px); color: var(--ok); }
+.done .check { width: 64px; height: 64px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: grid; place-items: center; font-size: 34px; font-weight: 800; }
+.order { font-size: 16px; font-weight: 600; background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+.cnt { color: var(--accent); font-weight: 700; }
+/* 선생님 비교판: 모둠별 목록 */
+.glist { display: grid; gap: 6px; }
+.grow { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.grow.on { border-color: var(--accent); background: var(--soft); }
+.grow .small { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sendbox { display: grid; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>활동 1 · 작도 조건과 합동 조건</h1>
+    <div class="views" role="group" aria-label="화면" id="views" hidden>
+      <button data-view="student" aria-pressed="true">학생 작도</button>
+      <button data-view="board" aria-pressed="false">모둠 비교판</button>
+    </div>
+  </header>
+
+  <div class="task">
+    <span class="tag">활동지 1</span>
+    <p class="q" id="taskQ">같은 조건으로 작도한 삼각형들은 모두 합동일까?</p>
+    <button class="edit" id="taskEdit" hidden>과제 조건 바꾸기</button>
+  </div>
+  <div class="panel" id="taskEditor" hidden>
+    <div class="label">과제 조건 바꾸기 (교사용)</div>
+    <div class="ted" id="ted"></div>
+    <p class="tinfo" id="tInfo"></p>
+    <p class="warn" id="tWarn" hidden></p>
+    <div class="row"><button class="btn primary" id="tApply">이 조건으로 과제 바꾸기</button><button class="btn" id="tCancel">닫기</button><span class="muted small">학생 화면도 몇 초 안에 새 과제로 바뀌어요. 결과는 과제마다 따로 모여요.</span></div>
+  </div>
+
+  <div class="main">
+    <aside class="panel" id="left"></aside>
+    <section style="display:grid;gap:18px;min-width:0">
+      <div class="panel stage">
+        <div class="stage-head"><h2 id="stTitle"></h2><span class="muted small" id="stSub"></span><div class="fbar" id="fbar"></div></div>
+        <div class="cv-wrap" id="cvWrap"><canvas id="cv" role="img" aria-label="작도 화면"></canvas></div>
+        <div class="ctrl" id="ctrl"><span class="status"></span></div>
+      </div>
+      <div class="lower" id="lower"></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 도구 ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const D = Math.PI / 180;
+const P = (x, y) => ({ x, y });
+const polar = (c, r, a) => P(c.x + r * Math.cos(a), c.y + r * Math.sin(a));
+const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+const angOf = (c, p) => Math.atan2(p.y - c.y, p.x - c.x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerpP = (p, q, t) => P(lerp(p.x, q.x, t), lerp(p.y, q.y, t));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const norm = v => { const l = Math.hypot(v.x, v.y) || 1; return P(v.x / l, v.y / l); };
+const fmt = x => { const r = Math.round(x * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+const r1 = x => Math.round(x * 10) / 10;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MATH = '"STIX Two Text", "Times New Roman", Cambria, serif';
+const BODY = '"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('congTask:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('congTask:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ============ 조건과 삼각형 ============ */
+const CONDS = ['SSS', 'SAS', 'ASA'];
+const COND_NAME = { SSS: '세 변의 길이', SAS: '두 변의 길이와 그 끼인각의 크기', ASA: '한 변의 길이와 그 양 끝 각의 크기' };
+const COND_SHORT = { SSS: '세 변', SAS: '두 변과 끼인각', ASA: '한 변과 양 끝 각' };
+const GIVEN = { SSS: ['a', 'c', 'b'], SAS: ['a', 'B', 'c'], ASA: ['a', 'B', 'C'] };      // 작도하는 순서
+const ALL = ['a', 'b', 'c', 'A', 'B', 'C'];
+const DET = Object.fromEntries(CONDS.map(c => [c, ALL.filter(k => !GIVEN[c].includes(k))]));
+const EL = { a: 'BC', b: 'CA', c: 'AB', A: '∠A', B: '∠B', C: '∠C' };
+const isAng = k => k === k.toUpperCase();
+const DEFAULT_TASK = { SSS: { a: 8, c: 5, b: 7 }, SAS: { a: 8, B: 60, c: 5 }, ASA: { a: 8, B: 60, C: 45 } };
+const condKey = (cond, t) => cond + '-' + GIVEN[cond].map(k => k + t[cond][k]).join('-');
+const keysOf = t => ({ SSS: condKey('SSS', t), SAS: condKey('SAS', t), ASA: condKey('ASA', t) });
+const exact = (k, x) => isAng(k) ? `${Math.round(x)}°` : `${fmt(x)} cm`;
+const approx = (k, x) => { const r = isAng(k) ? Math.round(x) : r1(x); return (Math.abs(x - r) > .05 ? '약 ' : '') + exact(k, x); };
+const condText = (cond, t = S.task) => GIVEN[cond].map(k => `${EL[k]} = ${exact(k, t[cond][k])}`).join(', ');
+
+function triOf(cond, t = S.task) {
+  const v = t[cond]; let A;
+  if (cond === 'SSS') { const x = (v.c * v.c - v.b * v.b + v.a * v.a) / (2 * v.a); A = P(x, Math.sqrt(Math.max(0, v.c * v.c - x * x))); }
+  else if (cond === 'SAS') A = polar(P(0, 0), v.c, v.B * D);
+  else A = polar(P(0, 0), v.a * Math.sin(v.C * D) / Math.sin((v.B + v.C) * D), v.B * D);
+  return { A, B: P(0, 0), C: P(v.a, 0) };
+}
+function triFromSides(e) { return triOf('SSS', { SSS: { a: e.a, b: e.b, c: e.c } }); }
+function measure(t) {
+  const ang = (X, Y, Z) => { const u = P(Y.x - X.x, Y.y - X.y), v = P(Z.x - X.x, Z.y - X.y); return Math.acos(clamp((u.x * v.x + u.y * v.y) / (Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y)), -1, 1)) / D; };
+  return { a: dist(t.B, t.C), b: dist(t.C, t.A), c: dist(t.A, t.B), A: ang(t.A, t.B, t.C), B: ang(t.B, t.C, t.A), C: ang(t.C, t.A, t.B) };
+}
+function checkCond(cond, v) {
+  const lenOk = x => x >= 1 && x <= 12, angOk = x => x >= 5 && x <= 170;
+  if (GIVEN[cond].some(k => !Number.isFinite(v[k]))) return `${cond}: 값을 모두 입력해 주세요.`;
+  if (cond === 'SSS') {
+    if (![v.a, v.b, v.c].every(lenOk)) return 'SSS: 변의 길이는 1~12 cm예요.';
+    if (!(v.a < v.b + v.c && v.b < v.a + v.c && v.c < v.a + v.b)) return 'SSS: 가장 긴 변이 나머지 두 변의 합보다 짧아야 해요.';
+  } else if (cond === 'SAS') {
+    if (![v.a, v.c].every(lenOk)) return 'SAS: 변의 길이는 1~12 cm예요.';
+    if (!angOk(v.B)) return 'SAS: ∠B는 5°~170°예요.';
+  } else {
+    if (!lenOk(v.a)) return 'ASA: 변의 길이는 1~12 cm예요.';
+    if (!(v.B >= 5 && v.C >= 5 && v.B + v.C <= 170)) return 'ASA: 두 각은 5° 이상이고 합이 170° 이하여야 해요.';
+    const m = measure(triOf(cond, { ASA: v })); if (m.b > 16 || m.c > 16) return 'ASA: 나머지 변이 너무 길어져요.';
+  }
+  return '';
+}
+
+/* ============ 서버 ============ */
+/* moonpage 방 연동: 주소의 room/token/api 로 백엔드에 결과를 모은다. 없으면 이 브라우저에만 저장한다. */
+const MP = (() => { const q = new URLSearchParams(location.search); return { room: q.get('room') || '', token: q.get('token') || '', api: q.get('api') || '', act: q.get('act') || 'act1', role: 'none' }; })();
+const HAS_ROOM = !!(MP.room && MP.api);
+async function mpFetch(path, method, body, query) {
+  const url = new URL(`${MP.api}/dalgona/rooms/${MP.room}/activities/${MP.act}${path}`);
+  (query || []).forEach(([k, v]) => url.searchParams.append(k, v));
+  const r = await fetch(url, { method: method || 'GET', headers: { 'Content-Type': 'application/json', 'X-Dalgona-Token': MP.token }, body: body === undefined ? undefined : JSON.stringify(body) });
+  if (!r.ok) { let d = null; try { d = await r.json(); } catch (e) {} throw new Error((d && typeof d.detail === 'string') ? d.detail : '서버와 연결하지 못했어요.'); }
+  return r.json();
+}
+async function roomServer(fn, a, b) {
+  if (fn === 'getConfig') { const r = await mpFetch(''); MP.role = r.role; MP.nickname = r.nickname || (r.role === 'host' ? '선생님' : ''); if (MP.nickname) S.me.name = MP.nickname; if (HAS_ROOM) S.me.group = r.group ? String(r.group) : ''; const task = (r.config && r.config.task) || DEFAULT_TASK; return { task, keys: keysOf(task) }; }
+  if (fn === 'checkTeacher') { const r = await mpFetch(''); MP.role = r.role; return r.role === 'host'; }
+  if (fn === 'setTask') { const m = CONDS.map(c => checkCond(c, a[c])).find(Boolean); if (m) throw new Error(m); const r = await mpFetch('/config', 'PUT', { config: { task: a } }); return { task: r.config.task, keys: keysOf(r.config.task) }; }
+  if (fn === 'submitResult') {
+    const keys = keysOf(S.task); if (a.key && a.key !== keys[a.cond]) throw new Error('과제가 바뀌었어요. 화면을 새로 고친 뒤 다시 작도해 주세요.');
+    const m = measure(triOf(a.cond, S.task));
+    return mpFetch('/rows', 'POST', { key: keys[a.cond], cond: a.cond, group: +a.group, name: a.name || '', a: r1(m.a), b: r1(m.b), c: r1(m.c), A: r1(m.A), B: r1(m.B), C: r1(m.C) });
+  }
+  if (fn === 'getResults') return mpFetch('/rows', 'GET', undefined, (a || Object.values(S.keys)).map(k => ['key', k]));
+  if (fn === 'deleteResult') return mpFetch('/rows/' + encodeURIComponent(a), 'DELETE');
+  if (fn === 'clearResults') return mpFetch('/rows', 'DELETE', undefined, [].concat(a).map(k => ['key', k]));
+  if (fn === 'clearAll') return mpFetch('/rows', 'DELETE');
+}
+const HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+function server(fn, ...args) {
+  if (HAS_ROOM) return roomServer(fn, ...args);
+  if (HAS_GAS) return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+  return new Promise((res, rej) => setTimeout(() => { try { res(localServer(fn, ...args)); } catch (e) { rej(e); } }, 120));
+}
+/* GAS가 아닐 때: 이 컴퓨터(브라우저)에만 저장 */
+function localServer(fn, a, b) {
+  const rows = store.get('rows', []), task = store.get('task', DEFAULT_TASK), keys = keysOf(task);
+  const need = c => { if (c !== '1234') throw new Error('교사 코드가 맞지 않아요.'); };
+  if (fn === 'getConfig') return { task, keys };
+  if (fn === 'checkTeacher') return a === '1234';
+  if (fn === 'setTask') { need(b); const m = CONDS.map(c => checkCond(c, a[c])).find(Boolean); if (m) throw new Error(m); store.set('task', a); return { task: a, keys: keysOf(a) }; }
+  if (fn === 'submitResult') {
+    if (a.key && a.key !== keys[a.cond]) throw new Error('과제가 바뀌었어요. 화면을 새로 고친 뒤 다시 작도해 주세요.');
+    const m = measure(triOf(a.cond, task)), id = String(Date.now() + Math.random());
+    rows.push({ id, key: keys[a.cond], cond: a.cond, group: +a.group, name: a.name || '', a: r1(m.a), b: r1(m.b), c: r1(m.c), A: r1(m.A), B: r1(m.B), C: r1(m.C) });
+    store.set('rows', rows); return { id };
+  }
+  if (fn === 'getResults') return rows.filter(r => (a || Object.values(keys)).includes(r.key));
+  if (fn === 'deleteResult') { need(b); store.set('rows', rows.filter(r => r.id !== a)); return true; }
+  if (fn === 'clearResults') { need(b); const ks = [].concat(a); store.set('rows', rows.filter(r => !ks.includes(r.key))); return true; }
+  if (fn === 'clearAll') { need(a); store.set('rows', []); return true; }
+}
+const errMsg = e => (e && e.message) ? e.message.replace(/^(Error|Exception):\s*/, '') : String(e);
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); }
+
+/* ============ 상태 ============ */
+const S = {
+  view: 'student', task: DEFAULT_TASK, keys: keysOf(DEFAULT_TASK), teacher: false, code: store.get('code', ''), lastSync: null,
+  me: Object.assign({ group: '', name: '', cond: 'SSS' }, HAS_ROOM ? {} : store.get('me', {})),
+  st: {}, board: { cond: 'SSS', filter: 'all', entries: [], layout: 'overlay', anim: null, addOpen: false },
+  busy: false
+};
+if (!CONDS.includes(S.me.cond)) S.me.cond = 'SSS';
+const GROUPS = [1, 2, 3, 4, 5, 6];
+const groupColor = g => `g${((g - 1) % 8) + 1}`;
+const cond = () => S.me.cond;
+const tg = () => S.task[cond()];
+const STEPS = { SSS: ['bc', 'arcB', 'arcC', 'pick', 'built'], SAS: ['bc', 'angB', 'ab', 'built'], ASA: ['bc', 'angB', 'angC', 'pick', 'built'] };
+const STEP_OF = { SSS: { a: 'bc', c: 'arcB', b: 'arcC' }, SAS: { a: 'bc', B: 'angB', c: 'ab' }, ASA: { a: 'bc', B: 'angB', C: 'angC' } };
+const Bpt = P(0, 0);
+const Cpt = () => P(tg().a, 0);
+const Aex = () => triOf(cond()).A;
+
+/* ============ 애니메이션 ============ */
+const tweens = new Set(); let raf = 0;
+function tween(dur, fn) { return new Promise(res => { const tw = { start: performance.now(), dur, fn, res }; tweens.add(tw); fn(0); kick(); }); }
+function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+function loop(now) {
+  raf = 0;
+  for (const tw of [...tweens]) { const f = clamp((now - tw.start) / tw.dur, 0, 1); tw.fn(f); if (f >= 1) { tweens.delete(tw); tw.res(); } }
+  render(); if (tweens.size) kick();
+}
+const wait = ms => tween(ms, () => {});
+
+/* ============ 캔버스 ============ */
+const cv = $('#cv'), ctx = cv.getContext('2d'), wrap = $('#cvWrap');
+let W = 600, H = 400, dpr = 1, k = 40, ox = 0, oy = 0, cs = null, view = null, stView = null, bdViews = {};
+const col = n => cs.getPropertyValue('--' + n).trim();
+const Sc = p => P(ox + p.x * k, oy - p.y * k);
+const Wd = s => P((s.x - ox) / k, (oy - s.y) / k);
+function bbox(pts, m) {
+  const bb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  pts.forEach(p => { bb.x0 = Math.min(bb.x0, p.x); bb.x1 = Math.max(bb.x1, p.x); bb.y0 = Math.min(bb.y0, p.y); bb.y1 = Math.max(bb.y1, p.y); });
+  return { x0: bb.x0 - m.l, x1: bb.x1 + m.r, y0: bb.y0 - m.b, y1: bb.y1 + m.t };
+}
+function computeViews() {
+  const c = cond(), v = tg(), tri = triOf(c), A = tri.A;
+  const pts = [Bpt, P(v.a, 0), A, P(-1, 0), P(Math.max(v.a, 6) + 1.5, 0), P(A.x, A.y + 1.2), polar(Bpt, v.a, 35 * D)];
+  if (c === 'SAS') pts.push(polar(Bpt, v.c, Math.min(v.B + 30, 175) * D));
+  if (c !== 'SSS') pts.push(polar(Bpt, Math.max(dist(Bpt, A) + 1.6, 4), v.B * D));
+  if (c === 'ASA') pts.push(polar(P(v.a, 0), dist(P(v.a, 0), A) + 1.6, Math.PI - v.C * D));
+  if (c === 'SSS') pts.push(P(0, Math.min(v.c, A.y + 2)), P(v.a, Math.min(v.b, A.y + 2)));
+  stView = bbox(pts, { l: 1.6, r: 1.8, b: 1.6, t: 1.3 });
+  if (stView.y1 - stView.y0 < 6) stView.y1 = stView.y0 + 6;
+  CONDS.forEach(cc => { const t = triOf(cc); bdViews[cc] = bbox([t.A, t.B, t.C], { l: 1.8, r: 1.8, b: 1.5, t: 1.5 }); });
+}
+/* 비교판은 조건별로 본다(조건이 다르면 삼각형이 달라 겹치지 않으니까). 기본은 결과가 있는 첫 조건, 그 안에서 모둠을 고른다 */
+function boardCond() {
+  if (S.board.cond && S.board.entries.some(e => e.cond === S.board.cond)) return S.board.cond;
+  return CONDS.find(cc => S.board.entries.some(e => e.cond === cc)) || S.board.cond || CONDS[0];
+}
+function boardView() {
+  const v = bdViews[boardCond()];
+  if (!S.board.anim) return v;
+  const bw = v.x1 - v.x0, bh = v.y1 - v.y0;
+  return { x0: v.x0 - bw * .4, x1: v.x1 + bw * .4, y0: v.y0 - bh * .35, y1: v.y1 + bh * .35 };
+}
+function applyView() {
+  if (!view) return;
+  const pad = 26, padTop = 34, bw = view.x1 - view.x0, bh = view.y1 - view.y0;
+  k = Math.min((W - 2 * pad) / bw, (H - pad - padTop) / bh, 80);
+  ox = (W - bw * k) / 2 - view.x0 * k;
+  oy = padTop + (H - pad - padTop - bh * k) / 2 + view.y1 * k;
+}
+function resize() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = wrap.clientWidth; H = wrap.clientHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  render();
+}
+new ResizeObserver(resize).observe(wrap);
+
+function label(text, x, y, color, size = 13, weight = 700, font = BODY, align = 'center') {
+  ctx.font = `${weight} ${size}px ${font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.strokeStyle = col('paper'); ctx.lineWidth = 4; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);
+}
+function mathL(text, x, y, color, size = 21, weight = 700) { label(text, x, y, color, size, `italic ${weight}`, MATH); }
+function drawGrid() {
+  if (k < 14) return;
+  const x0 = Math.floor(-ox / k), x1 = Math.ceil((W - ox) / k), y0 = Math.floor((oy - H) / k), y1 = Math.ceil(oy / k);
+  ctx.fillStyle = col('grid');
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) { const s = Sc(P(x, y)); ctx.fillRect(s.x - 1, s.y - 1, 2, 2); }
+}
+function seg(p, q, color, w, dash) {
+  const a = Sc(p), b = Sc(q); ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.restore();
+}
+function dot(p, r, color) { const s = Sc(p); ctx.save(); ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); ctx.restore(); }
+function ring(p, color, r = 10) { const s = Sc(p); ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+function angleMark(V, a0, a1, color, text, R = 24) {
+  const s = Sc(V), u = P(Math.cos(a0), -Math.sin(a0)), v = P(Math.cos(a1), -Math.sin(a1));
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1.8;
+  const deg = Math.round(Math.acos(clamp(u.x * v.x + u.y * v.y, -1, 1)) / D);
+  if (deg === 90) { const q = R * .6; ctx.beginPath(); ctx.moveTo(s.x + u.x * q, s.y + u.y * q); ctx.lineTo(s.x + (u.x + v.x) * q, s.y + (u.y + v.y) * q); ctx.lineTo(s.x + v.x * q, s.y + v.y * q); ctx.stroke(); }
+  else { const b1 = Math.atan2(u.y, u.x), b2 = Math.atan2(v.y, v.x); let d = b2 - b1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; ctx.beginPath(); ctx.arc(s.x, s.y, R, b1, b1 + d, d < 0); ctx.stroke(); }
+  if (text) { const bis = norm(P(u.x + v.x, u.y + v.y)); label(text, s.x + bis.x * (R + 19), s.y + bis.y * (R + 19), color, 13); }
+  ctx.restore();
+}
+function tfPoint(p, tf) {
+  if (!tf) return p;
+  const c = Math.cos(tf.rot), s = Math.sin(tf.rot), dx = p.x - tf.about.x, dy = p.y - tf.about.y;
+  return P(tf.about.x + dx * c - dy * s + tf.dx, tf.about.y + dx * s + dy * c + tf.dy);
+}
+function triPath(t, tf) { const A = Sc(tfPoint(t.A, tf)), B = Sc(tfPoint(t.B, tf)), C = Sc(tfPoint(t.C, tf)); ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath(); }
+function baseLine() {
+  seg(P(view.x0 + .2, 0), P(view.x1 - .2, 0), col('ink'), 1.6);
+  const e = Sc(P(view.x1 - .2, 0)); mathL('l', e.x - 6, e.y - 14, col('ink'), 19, 500);
+}
+/* 삼각형의 여섯 요소 표시: 주어진 조건은 파랑, 저절로 정해진 값은 주황 */
+function drawTriInfo(tri, c, alpha = 1) {
+  if (alpha <= 0) return;
+  const m = measure(tri), given = GIVEN[c], g = P((tri.A.x + tri.B.x + tri.C.x) / 3, (tri.A.y + tri.B.y + tri.C.y) / 3);
+  const colr = key => given.includes(key) ? col('accent') : col('det');
+  const txt = key => given.includes(key) ? exact(key, S.task[c] && S.task[c][key] != null ? S.task[c][key] : m[key]) : approx(key, m[key]);
+  ctx.save(); ctx.globalAlpha = alpha;
+  angleMark(tri.A, angOf(tri.A, tri.B), angOf(tri.A, tri.C), colr('A'), txt('A'), 20);
+  angleMark(tri.B, angOf(tri.B, tri.C), angOf(tri.B, tri.A), colr('B'), txt('B'), 24);
+  angleMark(tri.C, angOf(tri.C, tri.A), angOf(tri.C, tri.B), colr('C'), txt('C'), 24);
+  [['a', tri.B, tri.C], ['b', tri.C, tri.A], ['c', tri.A, tri.B]].forEach(([key, p, q]) => {
+    const mm = lerpP(p, q, .5), o = norm(P(mm.x - g.x, mm.y - g.y)), s = Sc(mm);
+    label(txt(key), s.x + o.x * 30, s.y - o.y * 22, colr(key), 14);
+  });
+  ctx.restore();
+}
+function drawLegend() {
+  const y = H - 16; ctx.save(); ctx.font = `700 12px ${BODY}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.fillStyle = col('accent'); ctx.fillRect(16, y - 5, 10, 10); ctx.fillStyle = col('ink'); ctx.fillText('주어진 조건', 31, y);
+  const w = ctx.measureText('주어진 조건').width;
+  ctx.fillStyle = col('det'); ctx.fillRect(46 + w, y - 5, 10, 10); ctx.fillStyle = col('ink'); ctx.fillText('저절로 정해진 값', 61 + w, y);
+  ctx.restore();
+}
+function drawVertexNames(tri, alpha = 1) {
+  const g = P((tri.A.x + tri.B.x + tri.C.x) / 3, (tri.A.y + tri.B.y + tri.C.y) / 3);
+  ctx.save(); ctx.globalAlpha = alpha;
+  [['A', tri.A], ['B', tri.B], ['C', tri.C]].forEach(([n, p]) => {
+    dot(p, 4.6, col('ink')); const o = norm(P(p.x - g.x, p.y - g.y)), s = Sc(p);
+    mathL(n, s.x + o.x * 20, s.y - o.y * 20 + (n === 'A' ? 0 : 4), col('ink'));
+  });
+  ctx.restore();
+}
+
+/* ============ 학생 작도 ============ */
+const anim = { fill: 0, labels: 0 };
+const handleR = () => 105 / k;
+const PENCIL = '#d99a2b';
+const startAng = t => t === 100 ? 120 : 100;
+/* 컴퍼스. 길이는 모두 컴퍼스로 옮긴다: bc(BC 를 직선 l 위에), ab(AB 를 반직선 위에), arcB·arcC(SSS 의 두 원).
+   center: 바늘 자리, paDeg: 연필 끝의 처음 방향(도). 벌린 뒤(open) 원을 그려(draw) 목표 방향을 지나면 그 교점이 정해진다 */
+const COMP_PHASES = ['bc', 'ab', 'arcB', 'arcC'];
+function freshComp(center, paDeg = center === 'B' ? 35 : 145) { return { center, r: 2, okR: false, cstep: 'open', pa: paDeg * D, a0: null, a1: null }; }
+const compCenter = () => S.st.comp.center === 'B' ? Bpt : Cpt();
+/* 이 단계에서 컴퍼스로 옮길 길이와, 원이 지나야 할 방향 */
+const compTarget = () => ({ bc: tg().a, ab: tg().c, arcB: tg().c, arcC: tg().b })[S.st.phase];
+const compNeed = () => S.st.phase === 'bc' ? 0 : S.st.phase === 'ab' ? tg().B * D : angOf(compCenter(), Aex());
+const compHit = () => polar(compCenter(), compTarget(), compNeed());   // 원이 목표 방향과 만나는 점
+const penPt = () => polar(compCenter(), S.st.comp.r, S.st.comp.pa);
+function covers(arc, th) {
+  if (!arc || arc.a0 == null) return false;
+  if (arc.a1 - arc.a0 >= 2 * Math.PI) return true;
+  while (th < arc.a0) th += 2 * Math.PI; while (th > arc.a0 + 2 * Math.PI) th -= 2 * Math.PI;
+  return th <= arc.a1 + 1e-9;
+}
+function drawArc(center, r, arc, alpha) {
+  const s = Sc(center); ctx.save(); ctx.strokeStyle = col('ink'); ctx.globalAlpha = alpha; ctx.lineWidth = 1.7;
+  ctx.beginPath(); ctx.arc(s.x, s.y, r * k, -arc.a1, -arc.a0); ctx.stroke(); ctx.restore();
+}
+/* 컴퍼스 어디를 잡아도 된다: 연필 끝 동그라미, 두 다리, 손잡이. drawCompass 와 같은 자리 계산 */
+function compassHit(s, Aw, Tw) {
+  const a = Sc(Aw), t = Sc(Tw), dpx = Math.max(1, dist(a, t)), u = P((t.x - a.x) / dpx, (t.y - a.y) / dpx);
+  const leg = Math.max(130, dpx / 2 + 50), h = Math.sqrt(leg * leg - dpx * dpx / 4);
+  let n = P(-u.y, u.x); if (n.y > 0) n = P(-n.x, -n.y);
+  const H2 = P((a.x + t.x) / 2 + n.x * h, (a.y + t.y) / 2 + n.y * h);
+  const segD = (p, q) => { const vx = q.x - p.x, vy = q.y - p.y, L2 = vx * vx + vy * vy || 1; const tt = clamp(((s.x - p.x) * vx + (s.y - p.y) * vy) / L2, 0, 1); return Math.hypot(s.x - p.x - vx * tt, s.y - p.y - vy * tt); };
+  return dist(s, t) < 36 || dist(s, H2) < 30 || segD(H2, t) < 18 || segD(H2, a) < 18;
+}
+function drawCompass(Aw, Tw, active) {
+  const a = Sc(Aw), t = Sc(Tw), dpx = Math.max(1, dist(a, t)), u = P((t.x - a.x) / dpx, (t.y - a.y) / dpx);
+  const leg = Math.max(130, dpx / 2 + 50), h = Math.sqrt(leg * leg - dpx * dpx / 4);
+  let n = P(-u.y, u.x); if (n.y > 0) n = P(-n.x, -n.y);
+  const H2 = P((a.x + t.x) / 2 + n.x * h, (a.y + t.y) / 2 + n.y * h);
+  const toT = norm(P(H2.x - t.x, H2.y - t.y)), pe = P(t.x + toT.x * 30, t.y + toT.y * 30);
+  ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = .93;
+  ctx.strokeStyle = col('graphite'); ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(H2.x, H2.y); ctx.lineTo(a.x, a.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(H2.x, H2.y); ctx.lineTo(pe.x, pe.y); ctx.stroke();
+  ctx.strokeStyle = PENCIL; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(pe.x, pe.y); ctx.lineTo(t.x + toT.x * 7, t.y + toT.y * 7); ctx.stroke();
+  ctx.strokeStyle = col('ink'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(t.x + toT.x * 7, t.y + toT.y * 7); ctx.lineTo(t.x, t.y); ctx.stroke();
+  ctx.fillStyle = col('ink'); ctx.beginPath(); ctx.arc(H2.x, H2.y, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = col('ink'); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(H2.x, H2.y); ctx.lineTo(H2.x + n.x * 20, H2.y + n.y * 20); ctx.stroke();
+  ctx.globalAlpha = 1; ctx.strokeStyle = PENCIL; ctx.lineWidth = active ? 3.5 : 2.5;
+  ctx.beginPath(); ctx.arc(t.x, t.y, 15, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+/* 각도기: dir0 방향에서 sgn 쪽으로 잰 각 */
+function drawProtractor(V, dir0, sgn, ang, ok) {
+  const s = Sc(V), R = 105, wa = d => dir0 + sgn * d * D, pt = (a, r) => P(s.x + Math.cos(a) * r, s.y - Math.sin(a) * r);
+  ctx.save(); ctx.strokeStyle = col('graphite'); ctx.globalAlpha = .55; ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let d = 0; d <= 180; d += 2) { const p = pt(wa(d), R); d ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); }
+  ctx.stroke();
+  for (let d = 0; d <= 180; d += 10) {
+    const len = d % 30 === 0 ? 12 : 6, p = pt(wa(d), R), q = pt(wa(d), R - len);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+    if (d % 30 === 0 && d > 0 && d < 180) { ctx.globalAlpha = .8; const l = pt(wa(d), R - 24); label(String(d), l.x, l.y, col('muted'), 10, 500); ctx.globalAlpha = .55; }
+  }
+  ctx.globalAlpha = 1;
+  const c = ok ? col('ok') : col('ray');
+  ctx.fillStyle = c; ctx.globalAlpha = .12; ctx.beginPath(); ctx.moveTo(s.x, s.y);
+  for (let d = 0; d <= ang; d++) { const p = pt(wa(d), 34); ctx.lineTo(p.x, p.y); }
+  ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+  const l = pt(wa(ang / 2), 56); label(`${Math.round(ang)}°`, l.x, l.y, c, 18);
+  ctx.restore();
+}
+function drawKnob(p, ok, active) {
+  const s = Sc(p); ctx.save();
+  ctx.fillStyle = col('paper'); ctx.strokeStyle = ok ? col('ok') : col('ray'); ctx.lineWidth = active ? 3.5 : 2.5;
+  ctx.beginPath(); ctx.arc(s.x, s.y, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = ok ? col('ok') : col('ray'); ctx.beginPath(); ctx.arc(s.x, s.y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+/* 눈금자: origin에서 angle 방향으로 */
+function drawRuler(origin, angle, len, side = 1) {
+  const u = P(Math.cos(angle), Math.sin(angle)), n = P(-u.y * side, u.x * side);
+  for (let i = 0; i <= Math.floor(len); i++) {
+    const p = P(origin.x + u.x * i, origin.y + u.y * i), big = i % 5 === 0;
+    const a = Sc(P(p.x + n.x * .12, p.y + n.y * .12)), b = Sc(P(p.x - n.x * (big ? .3 : .18), p.y - n.y * (big ? .3 : .18)));
+    ctx.save(); ctx.strokeStyle = col('graphite'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.restore();
+    if (i > 0) { const q = Sc(P(p.x - n.x * .55, p.y - n.y * .55)); label(String(i), q.x, q.y, col('muted'), 10, 500); }
+  }
+}
+/* 점 A를 옮겼을 때 조건 확인 */
+function checkAt(Q) {
+  const c = cond(), v = tg(), m = measure({ A: Q, B: Bpt, C: Cpt() });
+  const keys = GIVEN[c].filter(key => key !== 'a');
+  return keys.map(key => ({ key, val: m[key], ok: Math.abs(m[key] - v[key]) <= (isAng(key) ? 1 : .1) }));
+}
+
+function renderStudent() {
+  baseLine();
+  const st = S.st, c = cond(), v = tg(), ph = st.phase, built = ph === 'built', A = Aex();
+  const C = ph === 'bc' ? P(st.cx, 0) : Cpt(), tri = triOf(c);
+  if (built) {
+    ctx.save(); ctx.globalAlpha = .12 * anim.fill; ctx.fillStyle = col('tri'); triPath(tri); ctx.fill();
+    ctx.globalAlpha = anim.fill * (st.q ? .35 : 1); ctx.strokeStyle = col('tri'); ctx.lineWidth = 3.2; ctx.lineJoin = 'round'; triPath(tri); ctx.stroke(); ctx.restore();
+  }
+  // 1) 변 BC: 컴퍼스로 길이를 옮겨 직선 l 위에 점 C 를 잡는다. 그 뒤로는 호 자국만 남긴다
+  if (ph !== 'bc' && !built) seg(Bpt, C, col('ink'), 3);
+  if (st.arcBC && ph !== 'bc') drawArc(Bpt, v.a, st.arcBC, built ? .25 : .5);
+  // 2) 각과 반직선 (SAS, ASA)
+  if (c !== 'SSS' && ph !== 'bc') {
+    if (ph === 'angB') {
+      seg(Bpt, polar(Bpt, 60, st.angB * D), col('ray'), 1.8);
+      drawProtractor(Bpt, 0, 1, st.angB, st.okAngB); drawKnob(polar(Bpt, st.hrB || handleR(), st.angB * D), st.okAngB, st.drag === 'angB');
+    } else {
+      const len = c === 'SAS' ? Math.max(v.c + 1.6, 4) : dist(Bpt, A) + 1.6;
+      seg(Bpt, polar(Bpt, len, v.B * D), built ? col('graphite') : col('ray'), built ? 1.2 : 1.8, built ? [6, 5] : null);
+      if (!built) angleMark(Bpt, 0, v.B * D, col('ray'), `${v.B}°`, 26);
+    }
+  }
+  if (c === 'ASA') {
+    if (ph === 'angC') {
+      seg(C, polar(C, 60, Math.PI - st.angC * D), col('ray'), 1.8);
+      drawProtractor(C, Math.PI, -1, st.angC, st.okAngC); drawKnob(polar(C, st.hrC || handleR(), Math.PI - st.angC * D), st.okAngC, st.drag === 'angC');
+    } else if (ph === 'pick' || built) {
+      seg(C, polar(C, dist(C, A) + 1.6, Math.PI - v.C * D), built ? col('graphite') : col('ray'), built ? 1.2 : 1.8, built ? [6, 5] : null);
+      if (!built) angleMark(C, Math.PI, Math.PI - v.C * D, col('ray'), `${v.C}°`, 26);
+    }
+  }
+  if (st.arcAB && ph !== 'ab' && c === 'SAS') drawArc(Bpt, v.c, st.arcAB, built ? .25 : .5);
+  // 3) 컴퍼스: 길이를 옮기는 단계(bc·ab)와 SSS 의 두 원
+  if (c === 'SSS') {
+    if (st.arcB) drawArc(Bpt, v.c, st.arcB, built ? .3 : .75);
+    if (st.arcC) drawArc(C, v.b, st.arcC, built ? .3 : .75);
+  }
+  if (COMP_PHASES.includes(ph)) {
+    const cp = st.comp, ctr = compCenter(), T = penPt();
+    // 폭은 손가락에 가리지 않게 화면 위쪽에 크게도 보여 준다
+    label(`컴퍼스 폭 ${fmt(cp.r)} cm   (목표 ${fmt(compTarget())} cm)`, W / 2, 18, cp.okR ? col('ok') : col('ink'), 18);
+    if (cp.a0 != null) drawArc(ctr, cp.r, cp, .75);
+    if (cp.cstep === 'open') seg(ctr, T, col('graphite'), 1.2, [5, 5]);
+    // 원이 목표 방향을 지나면 교점을 보여 준다 (놓으면 그 점으로 정해진다)
+    if (cp.cstep === 'draw' && cp.okR && covers(cp, compNeed()) && (ph === 'bc' || ph === 'ab')) {
+      const Q = compHit(); ring(Q, col('ok'), 11); dot(Q, 4, col('ok'));
+      const sq = Sc(Q); label(ph === 'bc' ? '점 C' : '점 A', sq.x + (ph === 'bc' ? 0 : 20), sq.y + (ph === 'bc' ? 26 : -24), col('ok'), 13);
+    }
+    drawCompass(ctr, T, st.drag === 'comp');
+    if (cp.cstep === 'open') { const sT = Sc(T), u = norm(P(T.x - ctr.x, T.y - ctr.y)); label(`컴퍼스 폭 ${fmt(cp.r)} cm`, sT.x + u.x * 30, sT.y - u.y * 30 + 32, cp.okR ? col('ok') : col('ink'), 15); }
+  }
+  // 4) 점 A 정하기
+  if (ph === 'pick') {
+    ring(A, col('ok'), 11); dot(A, 4, col('ok'));
+    const s = Sc(A); label(c === 'SSS' ? '교점' : '두 반직선이 만나는 점', s.x, s.y - 26, col('ok'), 13);
+  }
+  // 점 이름
+  if (!built) {
+    dot(Bpt, 4.6, col('ink')); const sB = Sc(Bpt); mathL('B', sB.x - 12, sB.y + 18, col('ink'));
+    if (ph !== 'bc') { dot(C, 4.6, col('ink')); const sC = Sc(C); mathL('C', sC.x + 12, sC.y + 18, col('ink')); }
+  } else {
+    drawTriInfo(tri, c, st.q ? 0 : anim.labels);
+    drawVertexNames(tri, st.q ? .35 : 1);
+    if (anim.labels > 0 && !st.q) drawLegend();
+    if (!st.q && anim.labels >= 1) { const s = Sc(A); ctx.save(); ctx.strokeStyle = col('ray'); ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(s.x, s.y, 14, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+  }
+  // 점 A 옮겨 보기
+  if (built && st.q) {
+    const Q = st.q, chk = checkAt(Q), allOk = chk.every(x => x.ok), cc = allOk ? col('ok') : col('bad');
+    ctx.save(); ctx.strokeStyle = cc; ctx.lineWidth = 2.6; ctx.setLineDash([7, 5]); ctx.lineJoin = 'round'; triPath({ A: Q, B: Bpt, C: Cpt() }); ctx.stroke(); ctx.restore();
+    drawKnob(Q, allOk, true);
+    const s = Sc(Q), up = Q.y >= 0 ? -1 : 1;
+    chk.forEach((x, i) => label(`${EL[x.key]} ${approx(x.key, x.val)} ${x.ok ? '✓' : '✗'}`, s.x, s.y + up * (30 + i * 20), x.ok ? col('ok') : col('bad'), 14));
+  }
+}
+async function finishStudent() {
+  const st = S.st; if (S.busy) return;
+  S.busy = true; st.phase = 'built'; st.drag = null; st.sent = false;
+  if (HAS_ROOM && MP.role !== 'host') mpFetch('/progress', 'POST', {}).catch(() => {});   // 통계: 작도를 끝까지 했다
+  Object.assign(anim, { fill: 0, labels: 0 });
+  setStatus('삼각형을 완성했어요.'); renderLeft();
+  await tween(700, f => anim.fill = ease(f));
+  await tween(500, f => anim.labels = f);
+  S.busy = false;
+  setStatus(stepStatus()); renderLeft(); renderLower(); render();
+}
+function resetStudent() {
+  const v = tg();
+  S.st = { phase: 'bc', cx: 3, okBC: false, angB: startAng(v.B), okAngB: false, d: 2, okAB: false, angC: startAng(v.C), okAngC: false, comp: freshComp('B'), arcBC: null, arcAB: null, arcB: null, arcC: null, drag: null, sent: false, q: null };
+  Object.assign(anim, { fill: 0, labels: 0 });
+  computeViews(); setStatus(stepStatus()); renderHead(); renderLeft(); renderLower(); render();
+}
+function stepStatus() {
+  const st = S.st, v = tg(), c = cond();
+  switch (st.phase) {
+    case 'bc': return st.comp.cstep === 'open' ? `점 B에 바늘을 꽂은 컴퍼스의 연필 끝을 끌어 BC = ${fmt(v.a)} cm만큼 벌려 보세요. 폭이 맞으면 연필 끝을 톡 치세요.` : '연필 끝을 톡 치거나 돌려서 원을 그려 보세요. 원이 직선 l과 만나는 곳이 점 C예요.';
+    case 'angB': return `점 B에서 반직선을 잡고 돌려 ∠B = ${v.B}°를 만들어 보세요.`;
+    case 'angC': return `점 C에서 반직선을 잡고 돌려 ∠C = ${v.C}°를 만들어 보세요.`;
+    case 'ab': return st.comp.cstep === 'open' ? `점 B에 바늘을 꽂은 컴퍼스의 연필 끝을 끌어 AB = ${fmt(v.c)} cm만큼 벌려 보세요. 폭이 맞으면 연필 끝을 톡 치세요.` : '연필 끝을 톡 치거나 돌려서 원을 그려 보세요. 원이 반직선과 만나는 곳이 점 A예요.';
+    case 'arcB': return st.comp.cstep === 'open' ? `점 B에 바늘을 꽂은 컴퍼스의 연필 끝을 끌어 AB = ${fmt(v.c)} cm만큼 벌려 보세요. 폭이 맞으면 연필 끝을 톡 치세요.` : '연필 끝을 톡 치거나 돌려서 원을 그려 보세요.';
+    case 'arcC': return st.comp.cstep === 'open' ? `이번에는 점 C에 바늘을 꽂았어요. 컴퍼스를 CA = ${fmt(v.b)} cm만큼 벌려 보세요. 폭이 맞으면 연필 끝을 톡 치세요.` : '연필 끝을 톡 치거나 돌려서 원을 그려 보세요. 두 원이 만나는 곳을 찾아요.';
+    case 'pick': return c === 'SSS' ? '두 원이 만나는 점(교점)을 눌러 점 A로 정해 보세요.' : '두 반직선이 만나는 점을 눌러 점 A로 정해 보세요.';
+    default: return '삼각형을 완성했어요. 주황색 값(저절로 정해진 나머지 세 요소)을 활동지에 적어 보세요. 점 A를 끌어서 다른 곳으로 옮길 수 있는지도 해 보세요.';
+  }
+}
+const nextPhase = () => { const s = STEPS[cond()]; return s[s.indexOf(S.st.phase) + 1]; };
+function setBC(x) { const a = tg().a; x = clamp(x, .5, Math.max(a + 3, 8)); if (Math.abs(x - a) <= .15) x = a; else x = r1(x); S.st.cx = x; S.st.okBC = x === a; }
+function setAngB(v) { const t = tg().B; v = clamp(v, 1, 179); if (Math.abs(v - t) <= 1.5) v = t; else v = Math.round(v); S.st.angB = v; S.st.okAngB = v === t; }
+function setAngC(v) { const t = tg().C; v = clamp(v, 1, 179); if (Math.abs(v - t) <= 1.5) v = t; else v = Math.round(v); S.st.angC = v; S.st.okAngC = v === t; }
+function setD(v) { const c = tg().c; v = clamp(v, .5, Math.max(c + 3, 6)); if (Math.abs(v - c) <= .15) v = c; else v = r1(v); S.st.d = v; S.st.okAB = v === c; }
+function setR(v) { const b = compTarget(); v = clamp(v, .5, 14); if (Math.abs(v - b) <= .15) v = b; else v = r1(v); S.st.comp.r = v; S.st.comp.okR = v === b; }
+function go(phase) {
+  const st = S.st; st.phase = phase;
+  if (phase === 'bc' || phase === 'arcB') st.comp = freshComp('B');
+  if (phase === 'ab') st.comp = freshComp('B', Math.min(tg().B + 30, 175));
+  if (phase === 'arcC') st.comp = freshComp('C');
+  if (phase === 'built') { finishStudent(); return; }
+}
+function afterRelease() {
+  const st = S.st, c = cond();
+  if (st.phase === 'angB' && st.okAngB) go(nextPhase());
+  else if (st.phase === 'angC' && st.okAngC) go(nextPhase());
+  else if (COMP_PHASES.includes(st.phase)) {
+    const cp = st.comp;
+    if (cp.cstep === 'open' && cp.okR) { cp.cstep = 'draw'; cp.a0 = cp.a1 = cp.pa; }
+    else if (cp.cstep === 'draw') {
+      if (covers(cp, compNeed())) {
+        const arc = { a0: cp.a0, a1: cp.a1 };
+        if (st.phase === 'bc') { st.cx = tg().a; st.okBC = true; st.arcBC = arc; go(nextPhase()); }
+        else if (st.phase === 'ab') { st.d = tg().c; st.okAB = true; st.arcAB = arc; go(nextPhase()); }
+        else if (st.phase === 'arcB') { st.arcB = arc; go('arcC'); }
+        else { st.arcC = arc; go('pick'); }
+      } else if (cp.a1 - cp.a0 > .05) { setStatus(st.phase === 'bc' ? '원을 조금 더 그려 보세요. 연필 끝을 직선 l까지 돌려요.' : st.phase === 'ab' ? '원을 조금 더 그려 보세요. 연필 끝을 반직선까지 돌려요.' : '원을 조금 더 그려 보세요. 연필 끝을 직선 l 위쪽으로 더 돌려요.'); renderLeft(); render(); return; }
+    }
+  }
+  if (S.st.phase !== 'built') { setStatus(stepStatus()); renderLeft(); render(); }
+}
+async function releaseQ() {
+  const st = S.st, Q = st.q, A = Aex(); if (!Q) return;
+  const chk = checkAt(Q), mirror = dist(Q, P(A.x, -A.y)) < .3 && chk.every(x => x.ok), moved = dist(Q, A) > .2;
+  S.busy = true;
+  await tween(450, f => { st.q = lerpP(Q, A, ease(f)); });
+  st.q = null; S.busy = false;
+  if (mirror) setStatus('직선 l 아래쪽에서도 조건이 맞아요.');
+  else if (moved) setStatus(`점 A를 옮기면 ${chk.filter(x => !x.ok).map(x => EL[x.key]).join(', ')}의 값이 조건과 달라져요.`);
+  else setStatus(stepStatus());
+  renderLeft(); render();
+}
+/* 반직선 위 아무 곳이나 잡을 수 있게: 꼭짓점 V에서 방향 dir(라디안)인 반직선과 화면 점 s의 관계. r는 잡은 곳까지의 거리(cm) */
+function rayHit(s, V, dir) {
+  const v = Sc(V), u = P(Math.cos(dir), -Math.sin(dir));
+  const t = (s.x - v.x) * u.x + (s.y - v.y) * u.y;
+  const perp = Math.abs((s.x - v.x) * u.y - (s.y - v.y) * u.x);
+  return { ok: t > 22 && perp < 18, perp, r: Math.max(.6, t / k) };
+}
+/* 모의수업용: 모둠마다 결과가 4개가 되도록 모자란 만큼만 더미를 더한다(3개 있으면 1개). 두 번 눌러도 안 쌓인다. 기존 결과는 그대로 */
+const DEMO_PER_GROUP = 4;
+async function demoFill() {
+  const names = ['지민', '서준', '하은', '도윤', '수아', '예준', '지우', '시우', '하린', '민준', '아윤', '은우']; const btn = $('#bDemo'); if (btn) btn.disabled = true;
+  try {
+    let n = 0; const jobs = [];
+    for (const g of GROUPS) {
+      const mine = S.board.entries.filter(e => e.group === g), cond = mine.length ? mine[0].cond : CONDS[(g - 1) % CONDS.length];   // 이미 있으면 그 모둠이 맡은 조건을 따라간다
+      for (let i = mine.length; i < DEMO_PER_GROUP; i++) jobs.push(server('submitResult', { cond, key: S.keys[cond], group: g, name: names[n++ % names.length], byTeacher: true }));
+    }
+    await Promise.all(jobs); const added = jobs.length;   // 한꺼번에 보낸다 (차례로 보내면 운영에서 10초쯤 걸린다)
+    toast(added ? `더미 결과 ${added}개를 넣었어요. (모둠마다 ${DEMO_PER_GROUP}개까지)` : `모둠마다 이미 ${DEMO_PER_GROUP}개 이상이라 더 넣지 않았어요.`); await refreshBoard(false);
+  } catch (e) { toast(errMsg(e)); if (btn) btn.disabled = false; }
+}
+/* 선생님 비교판: 방이 바뀌는 순간(제출 등) 바로 다시 불러온다 */
+async function mpWatch(onChange) {
+  if (!HAS_ROOM) return;
+  let version;
+  for (;;) {
+    try {
+      const url = new URL(`${MP.api}/dalgona/rooms/${MP.room}/state`); if (version !== undefined) url.searchParams.set('wait', version);
+      const r = await fetch(url, { headers: { 'X-Dalgona-Token': MP.token } });
+      if (r.status === 404) return;
+      if (!r.ok) throw new Error(String(r.status));
+      const st = await r.json(); const changed = version !== undefined && st.version !== version; version = st.version;
+      if (changed) await onChange();
+    } catch (e) { await new Promise(res => setTimeout(res, 1500)); }
+  }
+}
+function evW(e) { const r = cv.getBoundingClientRect(); const s = P(e.clientX - r.left, e.clientY - r.top); return { s, w: Wd(s) }; }
+const knobAt = () => {
+  const st = S.st, v = tg(), C = Cpt();
+  switch (st.phase) {
+    case 'angB': return polar(Bpt, st.hrB || handleR(), st.angB * D);
+    case 'angC': return polar(C, st.hrC || handleR(), Math.PI - st.angC * D);
+    case 'bc': case 'ab': case 'arcB': case 'arcC': return penPt();
+    case 'built': return Aex();
+    default: return null;
+  }
+};
+cv.addEventListener('pointerdown', e => {
+  if (S.view !== 'student' || S.busy) return;
+  const st = S.st, { s, w } = evW(e);
+  if (st.phase === 'pick') { if (dist(s, Sc(Aex())) < 26) go('built'); return; }
+  const kp = knobAt(); if (!kp) return;
+  let near = COMP_PHASES.includes(st.phase) ? compassHit(s, compCenter(), kp) : dist(s, Sc(kp)) < 30;
+  if (!near && st.phase === 'angB') { const h = rayHit(s, Bpt, st.angB * D); if (h.ok) { st.hrB = h.r; near = true; } }
+  if (!near && st.phase === 'angC') { const h = rayHit(s, Cpt(), Math.PI - st.angC * D); if (h.ok) { st.hrC = h.r; near = true; } }
+  if (!near) return;
+  st.drag = ({ bc: 'comp', angB: 'angB', angC: 'angC', ab: 'comp', arcB: 'comp', arcC: 'comp', built: 'q' })[st.phase];
+  st.downAt = s; st.moved = false;
+  if (st.drag === 'comp') st.grip = st.comp.r / Math.max(.1, dist(compCenter(), w));   // 다리를 잡았으면 그 비율대로: 연필 끝이 폭을 정한다
+  if (st.drag === 'q') { st.q = Aex(); setStatus('점 A를 이리저리 옮겨 보세요.'); }
+  cv.setPointerCapture(e.pointerId); render();
+});
+cv.addEventListener('pointermove', e => {
+  if (S.view !== 'student') return;
+  const st = S.st, { s, w } = evW(e);
+  if (st.drag) {
+    if (st.downAt && dist(s, st.downAt) > 6) st.moved = true;
+    if (st.drag === 'angB') { let a = Math.atan2(w.y, w.x) / D; if (a < 0) a = a < -90 ? 179 : 1; setAngB(a); st.hrB = Math.max(.6, dist(Bpt, w)); renderLeft(); }
+    else if (st.drag === 'angC') { const C = Cpt(), raw = Math.atan2(w.y, w.x - C.x) / D; let a = 180 - raw; if (raw < 0) a = raw < -90 ? 1 : 179; setAngC(a); st.hrC = Math.max(.6, dist(C, w)); renderLeft(); }
+    else if (st.drag === 'comp') {
+      const cp = st.comp, ctr = compCenter(), a = Math.atan2(w.y - ctr.y, w.x - ctr.x);
+      if (cp.cstep === 'open') { setR(dist(ctr, w) * (st.grip || 1)); cp.pa = a; renderLeft(); }
+      else { let d = a - cp.pa; while (d > Math.PI) d -= 2 * Math.PI; while (d <= -Math.PI) d += 2 * Math.PI; cp.pa += d; cp.a0 = Math.min(cp.a0, cp.pa); cp.a1 = Math.max(cp.a1, cp.pa); }
+    }
+    else if (st.drag === 'q') st.q = w;
+    render(); return;
+  }
+  let near = false;
+  if (st.phase === 'pick') near = dist(s, Sc(Aex())) < 26;
+  else { const kp = knobAt(); near = kp && (COMP_PHASES.includes(st.phase) ? compassHit(s, compCenter(), kp) : dist(s, Sc(kp)) < 30); if (st.phase === 'angB') near = near || rayHit(s, Bpt, st.angB * D).ok; if (st.phase === 'angC') near = near || rayHit(s, Cpt(), Math.PI - st.angC * D).ok; }
+  cv.style.cursor = near ? (st.phase === 'pick' ? 'pointer' : 'grab') : 'default';
+});
+function endDrag() {
+  const st = S.st; if (!st.drag) return;
+  const d = st.drag; st.drag = null;
+  if (d === 'q') { releaseQ(); return; }
+  if (d === 'comp' && !st.moved) { tapCompass(); return; }
+  afterRelease();
+}
+/* 연필 끝을 톡 치면 원을 한 바퀴 그린다. 컴퍼스는 길이를 재서(벌려서) 원만 그리면 되니까 — 돌려서 그려도 된다 */
+async function tapCompass() {
+  const st = S.st, cp = st.comp;
+  if (cp.cstep === 'open') {
+    if (!cp.okR) { setStatus(`먼저 컴퍼스를 ${fmt(compTarget())} cm만큼 벌려 주세요. 지금은 ${fmt(cp.r)} cm예요.`); render(); return; }
+    cp.cstep = 'draw'; cp.a0 = cp.a1 = cp.pa;
+  }
+  if (S.busy) return;
+  S.busy = true; const start = cp.pa;
+  await tween(700, f => { cp.pa = start - 2 * Math.PI * f; cp.a0 = Math.min(cp.a0, cp.pa); });
+  S.busy = false; afterRelease();
+}
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+
+/* ============ 모둠 비교판 ============ */
+const boardEntries = () => S.board.entries.filter(e => e.cond === boardCond());
+const visibleEntries = () => S.board.filter === 'all' ? boardEntries() : boardEntries().filter(e => e.group === S.board.filter);
+function colorOf(e, list) {
+  if (S.board.filter === 'all') return col(groupColor(e.group));
+  const i = list.findIndex(x => x.id === e.id); return col(`g${(i % 8) + 1}`);
+}
+const kindsOf = list => new Set(list.map(e => [e.a, e.b, e.c].map(r1).join('/'))).size;
+const detText = e => DET[e.cond].map(key => `${EL[key]} ${isAng(key) ? Math.round(e[key]) + '°' : fmt(e[key]) + ' cm'}`).join(' · ');
+async function refreshBoard(quiet) {
+  try {
+    const list = await server('getResults', Object.values(S.keys));
+    if (S.busy) return;
+    const before = JSON.stringify(S.board.entries.map(e => e.id)), after = JSON.stringify(list.map(e => e.id));
+    if (before !== after) S.board.anim = null;
+    S.board.entries = list; S.lastSync = new Date();
+    if ((before !== after || !quiet) && S.view === 'board') { renderLeft(); render(); }
+    const el = $('#syncInfo'); if (el) el.textContent = `마지막 갱신 ${S.lastSync.toLocaleTimeString('ko-KR')} · 5초마다 자동으로 불러와요`;
+  } catch (e) { const el = $('#syncInfo'); if (el) el.textContent = '결과를 불러오지 못했어요. 잠시 뒤 다시 시도해요.'; }
+}
+function boardTitle(list) {
+  const f = S.board.filter, c = f === 'all' ? col('ink') : col(groupColor(f));
+  const t = `${boardCond()} · ${f === 'all' ? '전체 모둠' : f + '모둠'} · ${list.length}개`;
+  ctx.save(); ctx.font = `700 20px ${BODY}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.lineJoin = 'round'; ctx.strokeStyle = col('paper'); ctx.lineWidth = 5; ctx.strokeText(t, 16, 12); ctx.fillStyle = c; ctx.fillText(t, 16, 12); ctx.restore();
+}
+function renderFilter() {
+  // 위쪽 모둠 버튼 줄은 왼쪽 모둠 목록과 숫자가 겹쳐 헷갈리므로 비워 둔다. 모둠 고르기는 왼쪽 목록에서
+  const bar = $('#fbar'); if (bar) bar.innerHTML = '';
+}
+function renderBoard() {
+  const list = visibleEntries(), an = S.board.anim;
+  if (S.board.layout === 'grid') { renderGrid(list); if (list.length) boardTitle(list); return; }
+  baseLine();
+  if (!list.length) {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 17px ${BODY}`; ctx.fillStyle = col('muted');
+    ctx.fillText(S.board.filter === 'all' ? '아직 올라온 결과가 없어요.' : `${S.board.filter}모둠은 아직 올라온 결과가 없어요.`, W / 2, H * .38);
+    return;
+  }
+  list.forEach(e => {
+    const t = triFromSides(e), cc = colorOf(e, list), tf = an && an.tf[e.id];
+    ctx.save();
+    if (tf && tf.lift > 0) { ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 14 * tf.lift; ctx.shadowOffsetY = 6 * tf.lift; }
+    ctx.fillStyle = cc; ctx.globalAlpha = .07; triPath(t, tf); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.globalAlpha = 1; ctx.strokeStyle = cc; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; triPath(t, tf); ctx.stroke(); ctx.restore();
+  });
+  const settled = !an || Object.values(an.tf).every(x => !x);
+  if (settled) {
+    const t = triFromSides(list[0]);
+    drawTriInfo(t, list[0].cond, 1); drawVertexNames(t); drawLegend();
+    if (an && an.msg) { const g = Sc(P(t.C.x / 2, 0)); ctx.save(); ctx.globalAlpha = an.a; label(an.msg, g.x, g.y + 58, an.ok ? col('ok') : col('bad'), 20); ctx.restore(); }
+  }
+  boardTitle(list);
+}
+function renderGrid(list) {
+  if (!list.length) { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 17px ${BODY}`; ctx.fillStyle = col('muted'); ctx.fillText('아직 올라온 결과가 없어요.', W / 2, H / 2); return; }
+  const items = list.slice().sort((a, b) => a.group - b.group);
+  const n = items.length, cols = Math.ceil(Math.sqrt(n * W / H)), rows = Math.ceil(n / cols);
+  const cw = W / cols, ch = (H - 40) / rows;
+  const boxes = items.map(e => { const t = triFromSides(e); const xs = [t.A.x, 0, e.a]; return { e, t, x0: Math.min(...xs), x1: Math.max(...xs), y1: t.A.y }; });
+  const maxW = Math.max(...boxes.map(b => b.x1 - b.x0)), maxH = Math.max(...boxes.map(b => b.y1));
+  const kk = Math.min((cw - 40) / maxW, (ch - 64) / maxH, 60);
+  const sk = k, sox = ox, soy = oy;
+  boxes.forEach((b, i) => {
+    const cx = (i % cols) * cw, cy = 40 + Math.floor(i / cols) * ch;
+    k = kk; ox = cx + (cw - (b.x1 - b.x0) * kk) / 2 - b.x0 * kk; oy = cy + ch - 44;
+    const cc = colorOf(b.e, list);
+    ctx.save(); ctx.fillStyle = cc; ctx.globalAlpha = .1; triPath(b.t); ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = cc; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; triPath(b.t); ctx.stroke(); ctx.restore();
+    label(`${b.e.group}모둠${b.e.name ? ' · ' + b.e.name : ''}`, cx + cw / 2, cy + ch - 28, cc, 13);
+    label(detText(b.e), cx + cw / 2, cy + ch - 11, col('det'), 11, 600);
+  });
+  k = sk; ox = sox; oy = soy;
+  ctx.strokeStyle = col('line'); ctx.lineWidth = 1;
+  for (let i = 1; i < cols; i++) { ctx.beginPath(); ctx.moveTo(i * cw, 40); ctx.lineTo(i * cw, H); ctx.stroke(); }
+  for (let i = 1; i < rows; i++) { ctx.beginPath(); ctx.moveTo(0, 40 + i * ch); ctx.lineTo(W, 40 + i * ch); ctx.stroke(); }
+}
+/* 흩어 놓았다가 하나씩 포개 보기 */
+async function stackAnim() {
+  const list = visibleEntries(); if (!list.length || S.busy) return;
+  S.board.layout = 'overlay'; S.busy = true;
+  const base = boardView(), bw = base.x1 - base.x0, bh = base.y1 - base.y0, n = list.length;
+  const an = S.board.anim = { tf: {}, msg: null, a: 0, ok: true };
+  renderLeft();
+  const offs = {};
+  list.forEach((e, i) => {
+    const t = triFromSides(e), g = P((t.A.x + t.B.x + t.C.x) / 3, (t.A.y + t.B.y + t.C.y) / 3);
+    const th = n === 1 ? 0 : (i / n) * 2 * Math.PI + .4;
+    offs[e.id] = { dx: Math.cos(th) * bw * .42, dy: Math.sin(th) * bh * .36, rot: (((i * 47) % 80) - 40) * D, about: g };
+    an.tf[e.id] = { dx: 0, dy: 0, rot: 0, about: g, lift: 0 };
+  });
+  setStatus('삼각형들을 흩어 놓을게요.');
+  await tween(600, f => { const q = ease(f); list.forEach(e => { const o = offs[e.id]; Object.assign(an.tf[e.id], { dx: o.dx * q, dy: o.dy * q, rot: o.rot * q, lift: q }); }); });
+  await wait(400);
+  setStatus('하나씩 들어서 처음 자리에 포개 볼게요.');
+  const dur = Math.max(260, Math.min(650, 5000 / n));
+  for (const e of list) {
+    const o = offs[e.id];
+    await tween(dur, f => { const q = 1 - ease(f); Object.assign(an.tf[e.id], { dx: o.dx * q, dy: o.dy * q, rot: o.rot * q, lift: q }); });
+    an.tf[e.id] = null;
+  }
+  const kinds = kindsOf(list);
+  an.ok = kinds === 1;
+  an.msg = n === 1 ? '삼각형이 하나뿐이에요' : an.ok ? `${n}개가 모두 완전히 포개져요` : '포개지지 않는 삼각형이 있어요';
+  await tween(400, f => an.a = f);
+  setStatus(n === 1 ? '비교하려면 결과가 두 개 이상 있어야 해요.' : an.ok ? `${n}개의 삼각형을 모두 포개 놓았어요.` : '포개지지 않는 삼각형이 있어요.');
+  S.busy = false; renderLeft(); render();
+}
+
+/* ============ 공통 렌더 ============ */
+function render() {
+  cs = getComputedStyle(document.documentElement);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = col('paper'); ctx.fillRect(0, 0, W, H);
+  view = S.view === 'student' ? stView : boardView(); applyView();
+  drawGrid();
+  if (S.view === 'student') renderStudent(); else renderBoard();
+}
+function setStatus(t) { const s = $('#ctrl .status'); if (s) s.textContent = t; }
+
+function tcard(key, target, cur, ok, active, done, waitTxt) {
+  const nm = EL[key];
+  return `<div class="tcard ${ok ? 'ok' : ''} ${active ? 'cur' : ''}"><span class="nm">${nm}</span><span class="big">${target}</span>
+    ${active ? `<span class="now">지금 ${cur}${ok ? ' · 맞음' : ''}</span><span class="adj"><button class="btn" data-adj="${key}" data-d="-1" aria-label="${nm} 줄이기">−</button><button class="btn" data-adj="${key}" data-d="1" aria-label="${nm} 늘리기">+</button></span>` : `<span class="now">${done ? '맞췄어요' : waitTxt}</span>`}</div>`;
+}
+const ORDER_TEXT = {
+  SSS: ['컴퍼스를 BC의 길이만큼 벌려 점 B를 중심으로 원을 그리고, 직선 l과 만나는 점을 C로 정해요.', '점 B를 중심으로 반지름이 AB인 원을 그려요.', '점 C를 중심으로 반지름이 CA인 원을 그려요.', '두 원이 만나는 점을 A로 정해요.'],
+  SAS: ['컴퍼스를 BC의 길이만큼 벌려 점 B를 중심으로 원을 그리고, 직선 l과 만나는 점을 C로 정해요.', '점 B에서 ∠B를 만들어요.', '컴퍼스를 AB의 길이만큼 벌려 점 B를 중심으로 원을 그리고, 반직선과 만나는 점을 A로 정해요.'],
+  ASA: ['컴퍼스를 BC의 길이만큼 벌려 점 B를 중심으로 원을 그리고, 직선 l과 만나는 점을 C로 정해요.', '점 B에서 ∠B를 만들어요.', '점 C에서 ∠C를 만들어요.', '두 반직선이 만나는 점을 A로 정해요.']
+};
+function condButtons(sel, counts) {
+  return `<div class="condseg" role="group" aria-label="조건">${CONDS.map(c => `<button data-cond="${c}" aria-pressed="${sel === c}">${c}<small>${counts ? `결과 ${counts[c]}개` : COND_SHORT[c]}</small></button>`).join('')}</div>`;
+}
+function renderLeft() {
+  renderFilter();
+  const L = $('#left');
+  if (S.view === 'student') {
+    const st = S.st, c = cond(), v = tg(), ph = st.phase, steps = STEPS[c], idx = steps.indexOf(ph);
+    // 길이는 모두 컴퍼스 폭으로 맞춘다: 그 단계에 있으면 컴퍼스 폭, 지나왔으면 정해진 값
+    const curOf = key => { const s = STEP_OF[c][key]; return s === 'angB' ? `${st.angB}°` : s === 'angC' ? `${st.angC}°` : `${fmt(ph === s ? st.comp.r : s === 'bc' ? st.cx : s === 'ab' ? st.d : v[key])} cm`; };
+    const okOf = key => { const s = STEP_OF[c][key]; return s === 'angB' ? st.okAngB : s === 'angC' ? st.okAngC : ph === s ? st.comp.okR : s === 'bc' ? st.okBC : s === 'ab' ? st.okAB : true; };
+    const orderIdx = Math.min(idx, ORDER_TEXT[c].length - 1);
+    const isT = !!(S.teacher || MP.role === 'host'); const first = 0;
+    const back = n => n < first ? '' : `<button class="btn link" data-back="${n}">← 뒤로</button>`;
+    const bindBack = () => $$('[data-back]').forEach(x => x.onclick = () => { S.wiz = +x.dataset.back; renderLeft(); });
+    const setWiz = (pre, done) => { document.body.classList.toggle('wiz-pre', pre); document.body.classList.toggle('wiz-done', done); };
+    const groupStep = (n) => { L.innerHTML = `<div class="wstep"><div class="label">${n}단계</div><h2>우리 모둠을 고르세요</h2>${S.me.name ? `<p class="muted">${esc(S.me.name)}</p>` : ''}<div class="choice groups">${GROUPS.filter(g => (S.teacher || MP.role === 'host') || g !== 6).map(g => `<button class="btn ${+S.me.group === g ? 'primary' : ''}" data-group="${g}">${g}모둠</button>`).join('')}</div></div>`; $$('[data-group]').forEach(x => x.onclick = () => { S.me.group = x.dataset.group; if (HAS_ROOM) mpFetch('/group', 'POST', { group: +S.me.group }).catch(e => toast(e.message)); else store.set('me', S.me); S.wiz += 1; renderLeft(); }); };
+    const doneStep = (info) => { L.innerHTML = `<div class="done"><div class="check">✓</div><div class="label">제출 완료!</div><h2>선생님 화면을 확인해 주세요.</h2><p class="muted">${info}</p></div>`; };
+    if (S.wiz == null || (S.wiz === 0 && S.me.group)) S.wiz = S.me.group ? 1 : 0;
+    if (st.sent) { setWiz(false, false); doneStep(`${S.me.group}모둠 · ${esc(S.me.name)} · ${c}`); return; }
+    setWiz(S.wiz < 3, false);
+    if (S.wiz === 0) { groupStep(1); return; }
+    if (S.wiz === 1) {
+      L.innerHTML = `<div class="wstep"><div class="label">2단계</div><h2>${isT ? '시연할 조건을 고르세요' : '우리 모둠이 맡은 조건을 고르세요'}</h2><div class="choice">${CONDS.map(cc => `<button class="btn ${cc === S.me.cond ? 'primary' : ''}" data-cond="${cc}"><b>${cc}</b> · ${COND_NAME[cc]}</button>`).join('')}</div>${back(0)}</div>`;
+      $$('[data-cond]').forEach(x => x.onclick = () => { if (S.busy) return; if (x.dataset.cond !== S.me.cond) { S.me.cond = x.dataset.cond; store.set('me', S.me); resetStudent(); } S.wiz = 2; renderLeft(); });
+      bindBack(); return;
+    }
+    if (S.wiz === 2) {
+      L.innerHTML = `<div class="wstep"><div class="label">3단계</div><h2>맞춰야 할 값을 확인하세요</h2><p class="cdesc"><b>${c}</b> · ${COND_NAME[c]}</p><div class="targets3">${GIVEN[c].map((key, i) => `<div class="tcard"><span class="nm">${EL[key]}</span><span class="big">${exact(key, v[key])}</span><span class="now">${i + 1}번</span></div>`).join('')}</div><button class="btn primary big" id="bGo">확인했어요 · 작도 시작</button>${back(1)}</div>`;
+      $('#bGo').onclick = () => { S.wiz = 3; renderLeft(); renderLower(); resize(); render(); };
+      bindBack(); return;
+    }
+    L.innerHTML = `<div class="label">${S.me.group}모둠 · ${esc(S.me.name)} · <b>${c}</b> ${COND_NAME[c]}</div>
+      <div class="targets3">
+        ${GIVEN[c].map((key, i) => { const s = STEP_OF[c][key], si = steps.indexOf(s); return tcard(key, exact(key, v[key]), curOf(key), idx > si || (ph === s && okOf(key)), ph === s, idx > si, `${i + 1}번`); }).join('')}
+      </div>
+      <div class="label">지금 할 일</div>
+      ${ph === 'built' ? (`<button class="btn primary big" id="bSend" ${S.busy ? 'disabled' : ''}>제출</button>`) : `<p class="order">${orderIdx + 1}. ${ORDER_TEXT[c][orderIdx]}</p>`}
+      <div class="row"><button class="btn redo" id="bReset" ${S.busy ? 'disabled' : ''}>다시 그리기</button>${back(2)}</div>`;
+    $('#bReset').onclick = () => { if (!S.busy) resetStudent(); };
+    $$('[data-adj]').forEach(b => b.onclick = () => {
+      if (S.busy) return;
+      const d = +b.dataset.d, s = STEP_OF[c][b.dataset.adj], st2 = S.st;
+      if (s === 'angB') setAngB(st2.angB + d);
+      else if (s === 'angC') setAngC(st2.angC + d);
+      else { setR(st2.comp.r + d * .1); if (st2.comp.cstep !== 'open') Object.assign(st2.comp, { cstep: 'open', a0: null, a1: null }); }
+      render(); afterRelease();
+    });
+    if ($('#bSend')) $('#bSend').onclick = sendResult;
+    bindBack();
+  } else {
+    document.body.classList.remove('wiz-pre', 'wiz-done');
+    const every = S.board.entries, b = S.board, c = boardCond(), all = boardEntries();
+    const counts = Object.fromEntries(CONDS.map(cc => [cc, every.filter(e => e.cond === cc).length]));
+    const vis = visibleEntries();
+    const rows = GROUPS.map(g => { const mine = all.filter(e => e.group === g); return `<div class="grow ${b.filter === g ? 'on' : ''}" data-group="${g}" role="button"><b>${g}모둠</b><span class="cnt">${mine.length}개</span><span class="small muted">${mine.length ? mine.map(e => esc(e.name || '이름 없음')).join(', ') : '아직 없음'}</span></div>`; }).join('');
+    L.innerHTML = `<div class="label">조건별 보기</div>
+      <div class="choice chips">${CONDS.map(cc => `<button class="btn ${cc === c ? 'primary' : ''}" data-cond="${cc}">${cc}<span class="cnt">${counts[cc]}</span></button>`).join('')}</div>
+      <div class="label">${c} 모둠별 결과 · ${all.length}개</div>
+      <div class="glist"><div class="grow ${b.filter === 'all' ? 'on' : ''}" data-group="all" role="button"><b>전체</b><span class="cnt">${all.length}개</span></div>${rows}</div>
+      <div class="label">${c} · ${b.filter === 'all' ? '전체' : b.filter + '모둠'} ${vis.length}개${vis.length ? ` · 모양과 크기 ${kindsOf(vis)}종류` : ''}</div>
+      <div class="row"><div class="seg"><button data-lay="overlay" aria-pressed="${b.layout === 'overlay'}">겹쳐 보기</button><button data-lay="grid" aria-pressed="${b.layout === 'grid'}">나란히 보기</button></div></div>
+      <button class="btn primary" id="bStack" ${vis.length >= 2 && !S.busy ? '' : 'disabled'}>흩어 놓고 하나씩 포개 보기</button>
+      <button class="btn small" id="bDemo" style="margin-top:16px" title="모의수업용: 지금까지 결과는 두고 더미 결과를 더해요">건너뛰기 (더미 결과 채우기)</button>`;
+    $$('[data-group]').forEach(x => x.onclick = () => { if (S.busy) return; const g = x.dataset.group; S.board.filter = g === 'all' ? 'all' : +g; S.board.anim = null; renderHead(); renderLeft(); render(); });
+    $$('.chips [data-cond]').forEach(x => x.onclick = () => { if (S.busy) return; S.board.cond = x.dataset.cond; S.board.filter = 'all'; S.board.anim = null; renderHead(); renderLeft(); render(); });
+    $$('[data-lay]').forEach(x => x.onclick = () => { if (S.busy) return; S.board.layout = x.dataset.lay; S.board.anim = null; setStatus(x.dataset.lay === 'grid' ? '모든 삼각형을 같은 축척으로 나란히 놓았어요.' : '겹쳐 보기에서는 모든 삼각형을 변 BC에 맞춰 겹쳐 놓았어요.'); renderLeft(); render(); });
+    $('#bStack').onclick = stackAnim;
+    if ($('#bDemo')) $('#bDemo').onclick = demoFill;
+  }
+}
+function sendResult() {
+  const c = cond();
+  if (!S.me.group) { toast('모둠을 먼저 골라 주세요.'); S.wiz = 0; renderLeft(); return; }
+  const btn = $('#bSend'); btn.disabled = true; btn.textContent = '올리는 중…';
+  server('submitResult', { cond: c, key: S.keys[c], group: +S.me.group, name: S.me.name.trim() })
+    .then(() => { S.st.sent = true; renderLeft(); renderLower(); })
+    .catch(e => { toast(errMsg(e)); renderLower(); });
+}
+function renderLower() {
+  const box = $('#lower');
+  if (S.view === 'student') {
+    const st = S.st, c = cond();
+    let tbl = '<p class="muted small">삼각형을 완성하면 세 변의 길이와 세 각의 크기가 여기에 나와요.</p>';
+    if (st.phase === 'built') {
+      const m = measure(triOf(c));
+      tbl = `<table class="meas">${ALL.map(key => { const g = GIVEN[c].includes(key); return `<tr><td>${EL[key]}</td><td class="tg ${g ? 'tag-given' : 'tag-det'}">${g ? '주어진 조건' : '잰 값'}</td><td>${g ? exact(key, tg()[key]) : approx(key, m[key])}</td></tr>`; }).join('')}</table>`;
+    }
+    box.innerHTML = `<div class="panel"><div class="label">활동지에 적을 내용</div>${tbl}</div>`;
+  } else {
+    box.innerHTML = '';
+  }
+}
+function renderHead() {
+  if (S.view === 'student') { $('#stTitle').textContent = '나의 작도'; $('#stSub').textContent = `${cond()} · ${condText(cond())}`; }
+  else { const bc = boardCond(); $('#stTitle').textContent = '모둠 비교판'; $('#stSub').textContent = `${bc} · ${condText(bc)}`; }
+  $$('.views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === S.view)));
+}
+function setView(v) {
+  if (S.busy) return;
+  S.view = v; S.board.anim = null; renderHead(); renderLeft(); renderLower();
+  if (v === 'student') setStatus(stepStatus());
+  else { setStatus('겹쳐 보기에서는 모든 삼각형을 변 BC에 맞춰 겹쳐 놓았어요.'); refreshBoard(false); }
+  render();
+}
+$$('.views button').forEach(b => b.onclick = () => setView(b.dataset.view));
+
+/* ============ 과제 조건 바꾸기 ============ */
+function buildEditor() {
+  $('#ted').innerHTML = CONDS.map(c => `<div class="trow"><b>${c}</b>${GIVEN[c].map(key => `<label class="f">${EL[key]} ${isAng(key) ? '(°)' : '(cm)'}<input type="number" id="t_${c}_${key}" step="${isAng(key) ? 1 : .1}" min="${isAng(key) ? 5 : 1}" max="${isAng(key) ? 170 : 12}"></label>`).join('')}</div>`).join('');
+  $$('#ted input').forEach(x => x.addEventListener('input', checkTask));
+}
+function openEditor() { $('#taskEditor').hidden = false; CONDS.forEach(c => GIVEN[c].forEach(key => { $(`#t_${c}_${key}`).value = S.task[c][key]; })); checkTask(); }
+function readTask() { const t = {}; CONDS.forEach(c => { t[c] = {}; GIVEN[c].forEach(key => { const x = parseFloat($(`#t_${c}_${key}`).value); t[c][key] = isAng(key) ? Math.round(x) : r1(x); }); }); return t; }
+function checkTask() {
+  const t = readTask(), msgs = CONDS.map(c => checkCond(c, t[c])).filter(Boolean);
+  $('#tInfo').innerHTML = msgs.length ? '' : CONDS.map(c => { const m = measure(triOf(c, t)); return `<span><b>${c}</b> → 나머지 값: ${DET[c].map(key => `${EL[key]} ${approx(key, m[key])}`).join(', ')}</span>`; }).join('');
+  $('#tWarn').hidden = !msgs.length; $('#tWarn').textContent = msgs.join(' '); $('#tApply').disabled = !!msgs.length;
+}
+$('#taskEdit').onclick = () => { if ($('#taskEditor').hidden) openEditor(); else $('#taskEditor').hidden = true; };
+$('#tCancel').onclick = () => { $('#taskEditor').hidden = true; };
+$('#tApply').onclick = () => {
+  if (S.busy) return;
+  const code = S.code || ''; if (!code && !HAS_ROOM) { toast('비교판 왼쪽의 초기화 칸에 교사 코드를 먼저 입력해 주세요.'); return; }
+  server('setTask', readTask(), code).then(cfg => { applyConfig(cfg); $('#taskEditor').hidden = true; toast('과제 조건을 바꿨어요. 학생 화면도 곧 바뀌어요.'); refreshBoard(false); }).catch(e => toast(errMsg(e)));
+};
+function applyConfig(cfg) {
+  const changed = JSON.stringify(cfg.keys) !== JSON.stringify(S.keys);
+  S.task = cfg.task; S.keys = cfg.keys;
+  if (!changed) return false;
+  S.board.anim = null; S.board.entries = [];
+  computeViews(); if (!S.busy) resetStudent(); renderHead(); renderLeft(); renderLower(); render();
+  return true;
+}
+async function pollConfig() {
+  try {
+    const cfg = await server('getConfig');
+    if (JSON.stringify(cfg.keys) !== JSON.stringify(S.keys) && !S.busy) { const had = S.st.phase !== 'bc'; applyConfig(cfg); if (had && S.view === 'student') toast('선생님이 과제를 바꿨어요. 새 과제로 다시 작도해 주세요.'); }
+  } catch (e) {}
+}
+
+/* ============ 시작 ============ */
+function getViewParam() {
+  return new Promise(res => {
+    try {
+      if (HAS_GAS && google.script.url) google.script.url.getLocation(loc => res((loc.parameter && loc.parameter.view) || ''));
+      else res(new URLSearchParams(location.search).get('view') || (location.hash === '#board' ? 'board' : ''));
+    } catch (e) { res(''); }
+  });
+}
+(async function start() {
+  buildEditor(); computeViews(); resetStudent(); resize();
+  setStatus('과제를 불러오는 중…');
+  const [vp, cfg] = await Promise.all([getViewParam(), server('getConfig').catch(() => null)]);
+  if (cfg) { S.task = cfg.task; S.keys = cfg.keys; }
+  S.teacher = HAS_ROOM ? MP.role === 'host' : (vp === 'board' || !HAS_GAS);               // 컴퓨터 한 대로 쓸 때는 두 화면을 모두 보여 줘요
+  $('#views').hidden = !S.teacher; $('#taskEdit').hidden = !S.teacher;
+  resetStudent();
+  setView(vp === 'board' ? 'board' : 'student');
+  setInterval(() => { if (S.view === 'board' && !document.hidden && !S.busy) refreshBoard(true); }, 5000);
+  if (HAS_ROOM && MP.role === 'host') mpWatch(() => (S.view === 'board' && !S.busy ? refreshBoard(true) : Promise.resolve()));
+  setInterval(() => { if (!document.hidden && (HAS_GAS || HAS_ROOM)) pollConfig(); }, 8000);
+  if (!cfg) toast('과제를 불러오지 못했어요. 기본 과제로 시작해요.');
+  if (!HAS_GAS && !HAS_ROOM) toast('이 컴퓨터에만 저장돼요. 초기화·과제 바꾸기 교사 코드는 1234예요.');
+  // 폰트 CSS를 비동기로 받으므로 fonts.ready 는 폰트 전에 끝날 수 있다. 폰트가 나중에 오면 캔버스를 다시 그린다
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(render); document.fonts.addEventListener('loadingdone', () => render()); }
+})();
+if (window.parent !== window) window.parent.postMessage({ type: 'dalgona-ready' }, location.origin);   // 수업 페이지: 이제 화살표 키를 넘겨도 된다
+/* 수업 페이지(부모)가 ← → 로 단계를 옮길 수 있게, 글자 입력 중이 아닐 때의 화살표 키를 부모에 알린다 */
+window.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' || window.parent === window) return;
+  const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+  e.preventDefault(); window.parent.postMessage({ type: 'dalgona-nav', dir: e.key === 'ArrowRight' ? 1 : -1 }, location.origin);
+});
+</script>
+</body>
+</html>

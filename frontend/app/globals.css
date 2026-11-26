@@ -1,0 +1,31 @@
+/* File: frontend/app/globals.css */
+:root {
+  --font-main: "Pretendard", "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  --bg: #191919;
+  --bg-secondary: #222222;
+  --surface: #2b2b2b;
+  --text: #e8e8e8;
+  --text-secondary: #9a9a9a;
+  --danger: #ff6b6b;
+  --success: #5bc266;
+  --line: #383838;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
